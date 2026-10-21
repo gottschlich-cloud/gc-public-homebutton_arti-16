@@ -1,0 +1,70 @@
+/*
+ * Demo page only. Dark gottschlich.cloud look and the .button class that
+ * homescreen.js expects from the page. On the real website these rules come
+ * from its own stylesheet. Merriweather is used if installed; this repo does
+ * not ship the font files.
+ */
+body {
+  margin: 0;
+  background: #333333;
+  color: #bababa;
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 12pt;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 3em 16px;
+  text-align: center;
+}
+
+.arti {
+  border-radius: 22%;
+}
+
+h1 {
+  margin: 1em 0 0.75em;
+  color: #00a091;
+  font-size: 1.5em;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0 0 2em;
+}
+
+.klein {
+  margin-top: 2em;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.button {
+  appearance: none;
+  display: inline-block;
+  height: 3.5em;
+  padding: 0 2em;
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px #eaeaea;
+  color: #00a091;
+  cursor: pointer;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  line-height: 3.5em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.button:hover {
+  box-shadow: inset 0 0 0 2px #00a091;
+}

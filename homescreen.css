@@ -1,0 +1,153 @@
+/*
+ * Button "Als App speichern" and its instructions (homescreen.js).
+ * Values follow the gottschlich.cloud corporate design: dark background,
+ * Merriweather, uppercase heading in turquoise, box with a dotted border.
+ * The button itself uses the page's own .button class.
+ */
+:root {
+  --ath-akzent: #00a091;
+  --ath-text: #bababa;
+  --ath-grund: #333333;
+  --ath-schrift: "Merriweather", Georgia, serif;
+}
+
+/* .button sets display and would override the hidden attribute; a list
+   item holding a hidden button disappears with it */
+[data-homescreen][hidden],
+li:has(> [data-homescreen][hidden]) {
+  display: none !important;
+}
+
+/* unlike a.button, a button element does not inherit the font by itself */
+button[data-homescreen] {
+  font-family: inherit;
+}
+
+.ath-dialog {
+  box-sizing: border-box;
+  width: min(26em, calc(100vw - 32px));
+  max-width: none;
+  margin: auto auto calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 0;
+  border: dotted 2px var(--ath-text);
+  border-radius: 6px;
+  color: var(--ath-text);
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), var(--ath-grund);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  font-family: var(--ath-schrift);
+  font-weight: 300;
+  line-height: 1.65;
+  text-align: left;
+}
+
+/* centred on large screens instead of at the bottom */
+@media (min-width: 737px) {
+  .ath-dialog {
+    margin: auto;
+  }
+}
+
+.ath-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.ath-inhalt {
+  padding: 1.5em;
+}
+
+.ath-kopf {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.ath-appicon {
+  flex: none;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 22%;
+}
+
+.ath-dialog h2 {
+  flex: 1;
+  margin: 0;
+  color: var(--ath-akzent);
+  font-family: var(--ath-schrift);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.ath-dialog .ath-schliessen {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ath-text) !important;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ath-dialog .ath-schliessen:hover {
+  box-shadow: none;
+  color: var(--ath-akzent) !important;
+}
+
+.ath-schliessen svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ath-schritte {
+  margin: 0;
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.ath-schritte li {
+  margin: 0.6em 0;
+  padding-left: 0.25em;
+}
+
+.ath-dialog strong {
+  color: var(--ath-akzent);
+  font-weight: 700;
+}
+
+/* an icon wraps together with the word before it */
+.ath-fest {
+  white-space: nowrap;
+}
+
+.ath-zeichen {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ath-zeichen .ath-punkt {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ath-hinweis {
+  margin: 1em 0 0;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
