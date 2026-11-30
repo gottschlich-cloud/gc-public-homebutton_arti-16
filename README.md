@@ -43,7 +43,7 @@ Live on https://www.gottschlich.cloud: open the menu (≡) and choose **Als App 
 <script src="homescreen.js"></script>
 ```
 
-The button starts `hidden`, so it never shows without JavaScript. Any number of buttons may carry `data-homescreen`; on gottschlich.cloud it is the fourth entry of the menu. The dialog shows the `apple-touch-icon` next to its title. All texts sit in the `TEXTE` object at the top of `homescreen.js`; translate them there.
+The button starts `hidden`, so it never shows without JavaScript. Any number of buttons may carry `data-homescreen`; on gottschlich.cloud it is the last entry of the menu. The dialog shows the `apple-touch-icon` next to its title. All texts sit in the `TEXTE` object at the top of `homescreen.js`; translate them there.
 
 The manifest needs `display: "standalone"` and icons of 192 and 512 px. Set `id`, `start_url` and `scope`; without `start_url` the app opens on whatever page it was installed from. Relative values (`"./"`) keep the demo working in any directory.
 
@@ -66,7 +66,11 @@ python3 tests/check.py http://127.0.0.1:8000/
 
 The checks only change the user agent of Chromium, so they cover the page's own logic, not Safari, Firefox or a real phone.
 
-Verified on devices on 2026-10-21, with an earlier version of the same mechanism: Android (Samsung) with Edge opened the install dialog; iPhone with Edge showed matching instructions, and the installed app started without the browser bar and without the button. Not yet verified on a device: Android with Chrome, iPhone with Safari, the desktop instructions for Chrome, Edge and Safari, and the Arti icon in this repository.
+Verified on devices on 2026-11-30 at https://www.gottschlich.cloud, which serves the same `homescreen.js`, `homescreen.css` and maskable icons as this repository: Android (Samsung) with Edge installed the app, and the launcher shows the Arti icon uncropped; iPhone with Edge showed matching instructions; a Windows PC worked as expected (browser not recorded).
+
+Verified on 2026-10-21, with an earlier version of the same mechanism: on an iPhone the app installed from Edge started without the browser bar and without the button.
+
+Not yet verified on a device: Android with Chrome, iPhone with Safari, and the desktop instructions for Chrome, Edge and Safari.
 
 ## Licence
 
